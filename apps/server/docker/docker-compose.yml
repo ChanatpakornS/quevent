@@ -3,13 +3,17 @@ services:
     image: rabbitmq:4-management-alpine
     container_name: quevent-rabbitmq
     ports:
+      # AMQP protocol
       - "5672:5672"
+      # Management UI / Inspector: http://localhost:15672
+      # Login: guest / guest
       - "15672:15672"
     environment:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
     volumes:
       - rabbitmq_data:/var/lib/rabbitmq
+      - ./enabled_plugins:/etc/rabbitmq/enabled_plugins:ro
     healthcheck:
       test: ["CMD", "rabbitmq-diagnostics", "check_port_connectivity"]
       interval: 10s

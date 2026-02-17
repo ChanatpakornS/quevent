@@ -100,6 +100,8 @@ func main() {
 	logger.Info("shutting down", "signal", sig.String())
 	cancel()
 
+	queueService.Stop()
+
 	if err := app.Shutdown(); err != nil {
 		logger.Error("server shutdown failed", "error", err)
 	}

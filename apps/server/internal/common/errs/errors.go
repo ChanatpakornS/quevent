@@ -16,6 +16,18 @@ const (
 	CodeMessageNotFound  Code = "MESSAGE_NOT_FOUND"
 	CodeChannelClosed    Code = "CHANNEL_CLOSED"
 	CodeConnectionClosed Code = "CONNECTION_CLOSED"
+
+	// Reservation error codes
+	CodeReservationNotFound  Code = "RESERVATION_NOT_FOUND"
+	CodeAlreadyInQueue       Code = "ALREADY_IN_QUEUE"
+	CodeProductNotFound      Code = "PRODUCT_NOT_FOUND"
+	CodeProductOutOfStock    Code = "PRODUCT_OUT_OF_STOCK"
+	CodeReservationNotReady  Code = "RESERVATION_NOT_READY"
+	CodeReservationExpired   Code = "RESERVATION_EXPIRED"
+	CodeSessionRequired      Code = "SESSION_REQUIRED"
+	CodeSessionMismatch      Code = "SESSION_MISMATCH"
+	CodeQueueFull            Code = "QUEUE_FULL"
+	CodeReservationCancelled Code = "RESERVATION_CANCELLED"
 )
 
 var messages = map[Code]string{
@@ -30,6 +42,18 @@ var messages = map[Code]string{
 	CodeMessageNotFound:  "message not found",
 	CodeChannelClosed:    "message broker channel is closed",
 	CodeConnectionClosed: "message broker connection is closed",
+
+	// Reservation error messages
+	CodeReservationNotFound:  "reservation not found",
+	CodeAlreadyInQueue:       "session already has an active reservation in this queue",
+	CodeProductNotFound:      "product not found",
+	CodeProductOutOfStock:    "product is out of stock",
+	CodeReservationNotReady:  "reservation is not ready for purchase",
+	CodeReservationExpired:   "reservation has expired",
+	CodeSessionRequired:      "session id is required",
+	CodeSessionMismatch:      "session id does not match the reservation",
+	CodeQueueFull:            "the queue is currently full",
+	CodeReservationCancelled: "reservation has been cancelled",
 }
 
 type AppError struct {
